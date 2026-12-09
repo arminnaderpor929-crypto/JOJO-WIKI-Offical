@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOJO WIKI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100d18;color:white;font-family:Arial,sans-serif}
+header{padding:28px 18px;background:#241333;border-bottom:2px solid #74449a}
+h1{color:#d9aaff;margin:0}
+header p{color:#cbb6dc}
+main{padding:18px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #63417e;background:#211a2c;color:white;font-size:16px;margin-bottom:18px}
+#characters{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}
+.card{background:#211a2c;border:1px solid #49305e;border-radius:12px;overflow:hidden}
+.card img{width:100%;height:180px;object-fit:cover}
+.info{padding:12px}
+.info h3{color:#d9aaff;margin:0 0 8px}
+.info p{font-size:14px;color:#ddd}
+a{color:#d9aaff}
+#status{color:#d9aaff}
+</style>
+</head>
+<body>
+
+<header>
+<h1>JOJO WIKI</h1>
+<p>دانشنامه دنیای عجیب جوجو</p>
+<a href="admin.html">ورود به پنل مدیریت</a>
+</header>
+
+<main>
+<h2>شخصیت‌ها</h2>
+<input id="search" placeholder="نام شخصیت یا استند را جست‌وجو کن...">
+<p id="status">در حال اتصال...</p>
+<div id="characters"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+(async function(){
+const db=window.supabaseClient;
+const container=document.getElementById("characters");
+const status=document.getElementById("status");
+const search=document.getElementById("search");
+let all=[];
+
+if(!db){
+ status.textContent="اتصال برقرار نشد. فایل supabase.js را بررسی کن.";
+ return;
+}
+
+async function load(){
+ status.textContent="در حال دریافت شخصیت‌ها...";
+ const {data,error}=await db.from("characters").select("*").order("id",{ascending:false});
+ if(error){status.textContent="خطا: "+error.message;return;}
+ all=data||[];
+ show();
+}
+
+function show(){
+ const q=search.value.trim().toLowerCase();
+ const found=all.filter(c=>
+ (c.name||"").toLowerCase().includes(q)||
+ (c.stand||"").toLowerCase().includes(q)||
+ (c.part||"").toLowerCase().includes(q)
+ );
+ container.replaceChildren();
+ status.textContent=found.length+" شخصیت";
+
+ found.forEach(c=>{
+  const card=document.createElement("article");
+  card.className="card";
+  const img=document.createElement("img");
+  img.src=c.image_url||"";
+  img.alt=c.name||"";
+  const info=document.createElement("div");
+  info.className="info";
+  const name=document.createElement("h3");
+  name.textContent=c.name||"بدون نام";
+  const part=document.createElement("p");
+  part.textContent="قسمت: "+(c.part||"نامشخص");
+  const stand=document.createElement("p");
+  stand.textContent="استند: "+(c.stand||"نامشخص");
+  const bio=document.createElement("p");
+  bio.textContent=c.biography||"";
+  info.append(name,part,stand,bio);
+  card.append(img,info);
+  container.append(card);
+ });
+}
+
+search.addEventListener("input",show);
+await load();
+})();
+</script>
+</body>
+</html>
