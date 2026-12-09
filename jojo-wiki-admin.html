@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b19">
+<title>مدیریت | JOJO WIKI</title>
+<style>
+:root{--bg:#0d0914;--panel:#191120;--panel2:#21152d;--line:#49305e;--purple:#b77aff;--gold:#e9c77a;--text:#f7f1ff;--muted:#b9a9c8}
+*{box-sizing:border-box}
+body{margin:0;padding:22px;background:radial-gradient(ellipse at 80% -10%,#39204d 0,transparent 36%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:760px;margin:20px auto}
+.box{background:linear-gradient(145deg,#21152d,#15101c);padding:clamp(18px,4vw,30px);border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 50px #0005}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#b77aff,#583078);font-size:22px}
+h1{font-size:21px;margin:0;color:#fff} .muted{font-size:12px;color:var(--muted);margin:0}
+h2{font-size:18px;margin:12px 0;color:var(--gold)}
+h3{font-size:15px;margin:24px 0 10px}
+input,textarea,select{width:100%;padding:13px 14px;margin:7px 0 13px;border-radius:12px;border:1px solid var(--line);background:#100b19;color:white;font:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #b77aff1b}
+label{font-size:12px;color:var(--muted)}
+button{width:100%;padding:13px 16px;margin:7px 0;border-radius:12px;border:0;background:linear-gradient(135deg,#b77aff,#7946a5);color:white;font:inherit;font-weight:700;cursor:pointer;transition:.2s}
+button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+button:disabled{opacity:.6;cursor:wait;transform:none}
+.secondary{background:#ffffff0b;border:1px solid var(--line);color:#eadcf7}
+.danger{background:#8f3446}
+.hidden{display:none!important}
+#message{white-space:pre-wrap;color:var(--gold);font-size:12px;min-height:24px}
+.item{display:flex;align-items:center;gap:13px;border:1px solid var(--line);padding:12px;margin:10px 0;border-radius:14px;background:#100b1980}
+.item img{width:72px;height:72px;object-fit:cover;border-radius:10px;background:#281936}
+.item h4{margin:0 0 5px;font-size:14px}
+.item small{color:var(--muted)}
+.item-actions{margin-right:auto;display:flex;gap:6px;flex-direction:column;min-width:85px}
+.item-actions button{padding:7px;margin:0;font-size:11px}
+#preview{max-width:100%;max-height:220px;border-radius:14px;border:1px solid var(--line);margin:8px 0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:11px;color:var(--muted)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topline button{width:auto;padding:8px 14px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}body{padding:10px}.item{align-items:flex-start}.item img{width:62px;height:62px}.item-actions{min-width:70px}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="box">
+  <div class="brand"><div class="mark">✦</div><div><h1>JOJO WIKI</h1><p class="muted">پنل مدیریت دانشنامه</p></div></div>
+  <section id="login">
+    <h2>ورود مدیر</h2>
+    <p class="muted">برای مدیریت شخصیت‌های دانشنامه وارد حساب مدیر شو.</p>
+    <input id="email" type="email" placeholder="ایمیل مدیر" autocomplete="username">
+    <input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password">
+    <button id="loginBtn">ورود به پنل</button>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="topline"><h2>مدیریت شخصیت‌ها</h2><button id="logoutBtn" class="secondary">خروج</button></div>
+    <form id="form">
+      <h3>افزودن یا ویرایش شخصیت</h3>
+      <label for="name">نام شخصیت</label><input id="name" placeholder="مثلاً جاناتان جوستار" required>
+      <label for="japanese">نام ژاپنی</label><input id="japanese" placeholder="نام به زبان ژاپنی">
+      <label for="part">پارت</label>
+      <select id="part">
+        <option value="">انتخاب پارت</option>
+        <option value="Phantom Blood">پارت ۱ — فانتوم بلاد</option>
+        <option value="Battle Tendency">پارت ۲ — گرایش به نبرد</option>
+        <option value="Stardust Crusaders">پارت ۳ — صلح‌جویان غبار ستاره</option>
+        <option value="Diamond is Unbreakable">پارت ۴ — الماس شکست‌ناپذیر است</option>
+        <option value="Golden Wind">پارت ۵ — باد طلایی</option>
+        <option value="Stone Ocean">پارت ۶ — اقیانوس سنگی</option>
+        <option value="Steel Ball Run">پارت ۷ — مسابقه استیل بال</option>
+        <option value="JoJolion">پارت ۸ — جوجولیون</option>
+        <option value="The JOJOLands">پارت ۹ — سرزمین‌های جوجو</option>
+      </select>
+      <label for="characterType">نوع شخصیت</label><select id="characterType"><option value="hero">قهرمان</option><option value="ally">متحد</option><option value="antagonist">آنتاگونیست</option><option value="other" selected>سایر</option></select>
+      <label for="stand">استند یا قدرت</label><input id="stand" placeholder="مثلاً هامون / بدون استند">
+      <label for="bio">زندگی‌نامه و اطلاعات شخصیت</label><textarea id="bio" placeholder="زندگی‌نامه شخصیت را بنویس..." rows="7"></textarea>
+      <label for="photo">تصویر شخصیت (حداکثر ۵ مگابایت)</label><input id="photo" type="file" accept="image/*">
+      <img id="preview" class="hidden" alt="پیش‌نمایش تصویر">
+      <button id="saveBtn" type="submit">ذخیره شخصیت</button>
+      <button id="cancelBtn" type="button" class="secondary hidden">لغو ویرایش</button>
+    </form>
+    <h3>شخصیت‌های ثبت‌شده</h3>
+    <div id="list"></div>
+    <hr style="border-color:var(--line);margin:28px 0">
+    <h2>مدیریت استندها</h2><p class="hint">اطلاعات استندها در آرشیو عمومی سایت نمایش داده می‌شود.</p>
+    <form id="standForm"><input id="standName" placeholder="نام استند" required><input id="standJapanese" placeholder="نام ژاپنی (اختیاری)"><select id="standPart"><option value="">انتخاب پارت</option><option>Phantom Blood</option><option>Battle Tendency</option><option>Stardust Crusaders</option><option>Diamond is Unbreakable</option><option>Golden Wind</option><option>Stone Ocean</option><option>Steel Ball Run</option><option>JoJolion</option><option>The JOJOLands</option></select><input id="standOwner" placeholder="نام صاحب استند"><input id="standAbility" placeholder="توانایی اصلی"><textarea id="standDescription" rows="4" placeholder="توضیحات استند"></textarea><button type="submit" id="standSave">ثبت استند</button></form>
+    <div id="standList"></div>
+    <hr style="border-color:var(--line);margin:28px 0">
+    <h2>ثبت ارتباط شخصیت‌ها</h2><p class="hint">مثلاً دوستی، دشمنی، خویشاوندی یا استاد و شاگرد.</p>
+    <form id="relationForm"><select id="relationSource" required><option value="">شخصیت اول</option></select><select id="relationType"><option>دوستی</option><option>دشمنی</option><option>خویشاوندی</option><option>استاد و شاگرد</option><option>هم‌تیمی</option><option>سایر</option></select><select id="relationTarget" required><option value="">شخصیت دوم</option></select><input id="relationDescription" placeholder="توضیح کوتاه (اختیاری)"><button type="submit">ثبت ارتباط</button></form><div id="relationList"></div>
+  </section>
+  <p id="message"></p>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+(async function(){
+const db=window.supabaseClient;
+const ADMIN_ID="5f7a4b5a-cda8-451a-9e51-ebd15585ce34";
+const $=id=>document.getElementById(id);
+let editing=null,oldImage="",charactersCache=[],standsCache=[];
+function say(t){$("message").textContent=t;}
+function showPanel(yes){$("login").classList.toggle("hidden",yes);$("panel").classList.toggle("hidden",!yes);}
+if(!db){say("اتصال برقرار نیست؛ فایل supabase.js را بررسی کن.");return;}
+async function check(){
+ const {data,error}=await db.auth.getSession();
+ if(error){say("خطا: "+error.message);return;}
+ if(data.session){
+  if(data.session.user.id!==ADMIN_ID){await db.auth.signOut();say("این حساب اجازه مدیریت ندارد.");return;}
+  showPanel(true);await loadList();
+ }
+}
+$("loginBtn").onclick=async()=>{
+ say("در حال ورود...");
+ const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ if(error){say("خطای ورود: "+error.message);return;}
+ if(data.user.id!==ADMIN_ID){await db.auth.signOut();say("این حساب مدیر اصلی نیست.");return;}
+ showPanel(true);say("ورود موفق بود!");await loadList();
+};
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();showPanel(false);say("از پنل خارج شدی.");};
+$("photo").onchange=()=>{
+ const file=$("photo").files[0];
+ if(!file){$("preview").classList.add("hidden");return;}
+ $("preview").src=URL.createObjectURL(file);$("preview").classList.remove("hidden");
+};
+async function upload(file){
+ if(!file.type.startsWith("image/"))throw Error("فایل باید تصویر باشد.");
+ if(file.size>5*1024*1024)throw Error("حجم تصویر باید کمتر از ۵ مگابایت باشد.");
+ const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"")||"jpg";
+ const path=crypto.randomUUID()+"."+ext;
+ const {error}=await db.storage.from("jojo-images").upload(path,file);
+ if(error)throw error;
+ return db.storage.from("jojo-images").getPublicUrl(path).data.publicUrl;
+}
+$("form").onsubmit=async e=>{
+ e.preventDefault();$("saveBtn").disabled=true;
+ try{
+  const {data:sessionData}=await db.auth.getSession();
+  if(sessionData.session?.user.id!==ADMIN_ID)throw Error("ابتدا با حساب مدیر وارد شو.");
+  let image=oldImage;const file=$("photo").files[0];if(file)image=await upload(file);
+  const character={name:$("name").value.trim(),japanese_name:$("japanese").value.trim(),part:$("part").value,character_type:$("characterType").value,stand:$("stand").value.trim(),biography:$("bio").value.trim(),image_url:image};
+  let result=editing?await db.from("characters").update(character).eq("id",editing):await db.from("characters").insert(character);
+  if(result.error)throw result.error;
+  say("شخصیت با موفقیت ذخیره شد.");reset();await loadList();
+ }catch(err){say("خطا: "+err.message);}
+ finally{$("saveBtn").disabled=false;}
+};
+async function loadList(){
+ const {data,error}=await db.from("characters").select("*").order("id",{ascending:false});
+ if(error){say("خطا در دریافت اطلاعات: "+error.message);return;}
+ $("list").replaceChildren();
+ charactersCache=data||[];fillRelationSelects();
+ (data||[]).forEach(c=>{
+  const item=document.createElement("div");item.className="item";
+  const img=document.createElement("img");img.src=c.image_url||"";img.alt=c.name||"";
+  const details=document.createElement("div");const title=document.createElement("h4");title.textContent=c.name||"بدون نام";
+  const meta=document.createElement("small");meta.textContent=c.part||"پارت نامشخص";details.append(title,meta);
+  const actions=document.createElement("div");actions.className="item-actions";
+  const edit=document.createElement("button");edit.textContent="ویرایش";edit.className="secondary";edit.onclick=()=>editCharacter(c);
+  const del=document.createElement("button");del.textContent="حذف";del.className="danger";del.onclick=()=>deleteCharacter(c.id);
+  actions.append(edit,del);item.append(img,details,actions);$("list").append(item);
+ });
+}
+function editCharacter(c){
+ editing=c.id;oldImage=c.image_url||"";
+ $("name").value=c.name||"";$("japanese").value=c.japanese_name||"";$("part").value=c.part||"";
+ $("stand").value=c.stand||"";$("characterType").value=c.character_type||"other";$("bio").value=c.biography||"";$("photo").value="";
+ if(oldImage){$("preview").src=oldImage;$("preview").classList.remove("hidden");}else{$("preview").classList.add("hidden");}
+ $("saveBtn").textContent="ذخیره تغییرات";$("cancelBtn").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
+}
+async function deleteCharacter(id){
+ if(!confirm("این شخصیت حذف شود؟"))return;
+ const {error}=await db.from("characters").delete().eq("id",id);
+ if(error){say("خطا: "+error.message);return;}
+ say("شخصیت حذف شد.");await loadList();
+}
+function reset(){
+ editing=null;oldImage="";$("form").reset();$("preview").classList.add("hidden");
+ $("saveBtn").textContent="ذخیره شخصیت";$("cancelBtn").classList.add("hidden");
+}
+$("cancelBtn").onclick=reset;
+async function loadStands(){const {data,error}=await db.from("stands").select("*").order("id",{ascending:false});if(error){$("standList").textContent="برای فعال شدن این بخش، SQL راه‌اندازی را اجرا کن: "+error.message;return;}standsCache=data||[];$("standList").replaceChildren();standsCache.forEach(s=>{const d=document.createElement("div");d.className="item";const t=document.createElement("div");const h=document.createElement("h4");h.textContent=s.name;const m=document.createElement("small");m.textContent=(s.part||"بدون پارت")+" · "+(s.owner_name||"بدون صاحب ثبت‌شده");t.append(h,m);const a=document.createElement("div");a.className="item-actions";const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=async()=>{if(!confirm("این استند حذف شود؟"))return;const {error}=await db.from("stands").delete().eq("id",s.id);if(error)say(error.message);else{say("استند حذف شد.");await loadStands();}};a.append(del);d.append(t,a);$("standList").append(d);});}
+$("standForm").onsubmit=async e=>{e.preventDefault();const row={name:$("standName").value.trim(),japanese_name:$("standJapanese").value.trim(),part:$("standPart").value,owner_name:$("standOwner").value.trim(),ability:$("standAbility").value.trim(),description:$("standDescription").value.trim()};const {error}=await db.from("stands").insert(row);if(error){say("خطای ثبت استند: "+error.message);return;}e.target.reset();say("استند ثبت شد.");await loadStands();};
+function fillRelationSelects(){["relationSource","relationTarget"].forEach(id=>{const s=$(id),old=s.value;s.replaceChildren();const op=document.createElement("option");op.value="";op.textContent=id==="relationSource"?"شخصیت اول":"شخصیت دوم";s.append(op);charactersCache.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;s.append(o)});s.value=old;});}
+async function loadRelations(){const {data,error}=await db.from("character_relationships").select("*").order("id",{ascending:false});if(error){$("relationList").textContent="SQL راه‌اندازی هنوز اجرا نشده است.";return;}$("relationList").replaceChildren();(data||[]).forEach(r=>{const a=charactersCache.find(c=>c.id===r.source_character_id),b=charactersCache.find(c=>c.id===r.target_character_id);const d=document.createElement("div");d.className="item";const t=document.createElement("div");const h=document.createElement("h4");h.textContent=(a?.name||"؟")+" — "+(r.relation_type||"ارتباط")+" — "+(b?.name||"؟");t.append(h);const actions=document.createElement("div");actions.className="item-actions";const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=async()=>{if(!confirm("این ارتباط حذف شود؟"))return;const {error}=await db.from("character_relationships").delete().eq("id",r.id);if(error)say(error.message);else await loadRelations();};actions.append(del);d.append(t,actions);$("relationList").append(d);});}
+$("relationForm").onsubmit=async e=>{e.preventDefault();if($("relationSource").value===$("relationTarget").value){say("دو شخصیت متفاوت انتخاب کن.");return;}const {error}=await db.from("character_relationships").insert({source_character_id:Number($("relationSource").value),target_character_id:Number($("relationTarget").value),relation_type:$("relationType").value,description:$("relationDescription").value.trim()});if(error){say("خطای ثبت ارتباط: "+error.message);return;}e.target.reset();say("ارتباط ثبت شد.");await loadRelations();};
+const originalLoadList=loadList;const originalCheck=check;
+const oldLoadList=loadList;
+const previousLoadList=loadList;
+const refreshExtras=async()=>{await loadStands();await loadRelations();};
+const oldLoginClick=$("loginBtn").onclick;
+$("loginBtn").onclick=async()=>{await oldLoginClick();if(!$("panel").classList.contains("hidden"))await refreshExtras();};
+const oldCheckRun=check;await check();if(!$("panel").classList.contains("hidden"))await refreshExtras();
+})();
+</script>
+</body>
+</html>
